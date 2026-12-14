@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamilan Farming – Farmers sell direct, free</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;800&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6e8;--surface:#fff;--ink:#23301f;--muted:#5d6b55;--green:#2f6b3a;--green-ink:#fff;--gold:#e8a91f;--gold-ink:#2b2008;--line:#d5dcc3}
+@media (prefers-color-scheme:dark){:root{--bg:#141c12;--surface:#1e2a1b;--ink:#eaf0dc;--muted:#a3b196;--green:#7cc58a;--green-ink:#10200f;--line:#34452f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Mukta","Noto Sans Tamil",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.hero{background:var(--green);color:var(--green-ink);padding:44px 0 36px;border-bottom:8px solid var(--gold)}
+.hero h1{margin:0;font:800 clamp(38px,9vw,76px)/1.1 "Noto Sans Tamil","Mukta",sans-serif}
+.hero h2{margin:6px 0 14px;font:800 clamp(22px,4.5vw,34px)/1.2 "Mukta",sans-serif}
+.hero p{max-width:34em;margin:0 0 22px;font-size:19px}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 20px;font:600 17px "Mukta",sans-serif;cursor:pointer;text-decoration:none;background:var(--gold);color:var(--gold-ink)}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.sm{padding:8px 14px;font-size:15px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{margin:26px 0 14px}
+input,select{font:400 17px "Mukta",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+.bar input{width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1.5px solid var(--green);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;font:600 15px "Mukta",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.card .e{font-size:44px;line-height:1}
+.card h3{margin:6px 0 0;font:800 20px/1.25 "Mukta","Noto Sans Tamil",sans-serif}
+.price{font:800 22px "Mukta",sans-serif;color:var(--green)}
+.meta{color:var(--muted);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.acts .btn{background:var(--green);color:var(--green-ink)}
+.acts .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.tag{font-size:13px;background:var(--gold);color:var(--gold-ink);border-radius:4px;padding:1px 7px;align-self:flex-start;font-weight:600}
+section.sell{margin:44px 0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:22px}
+section.sell h2{margin:0 0 4px;font:800 28px "Mukta",sans-serif}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+form .full{grid-column:1/-1}
+.empty{padding:30px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:10px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:15px;border-top:1.5px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>தமிழன் விவசாயம்</h1>
+<h2>Tamilan Farming</h2>
+<p>Farmers: list your harvest for free and sell straight to buyers. No middleman, no fees, no sign-up.</p>
+<a class="btn" href="#sell">Sell your product</a> <a class="btn alt" href="#products">Browse products</a>
+</div></header>
+<main class="wrap" id="products">
+<div class="bar"><input id="q" type="search" placeholder="Search rice, tomato, milk, village…" aria-label="Search products"></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<section class="sell" id="sell">
+<h2>Sell your product (free)</h2>
+<div class="meta">Fill in the form. Buyers will call or WhatsApp you directly.</div>
+<form id="f">
+<label>Product name<input name="name" required maxlength="40" placeholder="e.g. Ponni rice"></label>
+<label>Category<select name="cat" id="cat"></select></label>
+<label>Price (₹)<input name="price" type="number" min="0" step="any" required></label>
+<label>Per<select name="unit"><option>kg</option><option>litre</option><option>dozen</option><option>piece</option><option>bunch</option><option>quintal</option></select></label>
+<label>Your name<input name="farmer" required maxlength="40"></label>
+<label>Village / town<input name="place" required maxlength="40"></label>
+<label class="full">Phone number<input name="phone" type="tel" inputmode="tel" required pattern="[0-9+ ]{8,15}" placeholder="9876543210"></label>
+<div class="full"><button class="btn" type="submit">Add my product</button></div>
+</form>
+<div class="meta" id="note" style="margin-top:10px"></div>
+</section>
+</main>
+<footer><div class="wrap">Tamilan Farming is free for every farmer. Check quality and agree on price directly with the seller. Items marked “Sample” are examples.</div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// STEP: paste your Firebase config here (see README.md)
+var FIREBASE_CONFIG={apiKey:"PASTE_API_KEY",authDomain:"",projectId:"",appId:""};
+
+var CATS=[["all","All"],["veg","Vegetables"],["fruit","Fruits"],["grain","Rice & grains"],["dairy","Milk & eggs"],["other","Other"]];
+var EMO={veg:"🍅",fruit:"🍌",grain:"🌾",dairy:"🥛",other:"🌿"};
+var SAMPLES=[
+{id:"s1",name:"Ponni rice",cat:"grain",price:58,unit:"kg",farmer:"Sample farmer",place:"Thanjavur",phone:"",s:1},
+{id:"s2",name:"Country tomato",cat:"veg",price:28,unit:"kg",farmer:"Sample farmer",place:"Dindigul",phone:"",s:1},
+{id:"s3",name:"Nendran banana",cat:"fruit",price:45,unit:"kg",farmer:"Sample farmer",place:"Theni",phone:"",s:1}];
+var items=[],cat="all",uid=null,live=FIREBASE_CONFIG.apiKey.indexOf("PASTE")!==0,fdb=null,note=document.getElementById("note");
+var local=[];try{local=JSON.parse(localStorage.getItem("tf_items")||"[]")}catch(e){}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var chips=document.getElementById("chips"),catSel=document.getElementById("cat");
+CATS.forEach(function(c){
+var b=document.createElement("button");b.className="chip";b.textContent=c[1];b.setAttribute("aria-pressed",c[0]==="all");
+b.onclick=function(){cat=c[0];[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)});render()};
+chips.appendChild(b);
+if(c[0]!=="all"){var o=document.createElement("option");o.value=c[0];o.textContent=c[1];catSel.appendChild(o)}});
+function render(){
+var q=document.getElementById("q").value.toLowerCase().trim();
+var src=(live?items:local).concat(SAMPLES);
+var all=src.filter(function(p){return(cat==="all"||p.cat===cat)&&(!q||(p.name+" "+p.place+" "+p.farmer).toLowerCase().indexOf(q)>-1)});
+var g=document.getElementById("grid");
+if(!all.length){g.innerHTML='<div class="empty">No products found. Try another search, or add yours below.</div>';return}
+g.innerHTML=all.map(function(p){
+var ph=String(p.phone).replace(/[^0-9]/g,""),wa=ph.length===10?"91"+ph:ph;
+var mineP=live?(p.uid&&p.uid===uid):!p.s;
+var acts=p.s?'<span class="tag">Sample</span>':'<a class="btn sm" href="tel:'+ph+'">Call</a><a class="btn sm" href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp</a>'+(mineP?'<button class="btn sm alt" data-del="'+esc(p.id)+'">Remove</button>':'');
+return'<article class="card"><div class="e" aria-hidden="true">'+(EMO[p.cat]||"🌿")+'</div><h3>'+esc(p.name)+'</h3><div class="price">₹'+esc(p.price)+' <span class="meta">per '+esc(p.unit)+'</span></div><div class="meta">'+esc(p.farmer)+' · '+esc(p.place)+'</div><div class="acts">'+acts+'</div></article>'}).join("")}
+document.getElementById("grid").onclick=function(e){
+var id=e.target.getAttribute&&e.target.getAttribute("data-del");if(!id)return;
+if(live){fdb.collection("products").doc(id).delete().catch(function(){note.textContent="Could not remove. Try again."})}
+else{local=local.filter(function(p){return p.id!==id});localStorage.setItem("tf_items",JSON.stringify(local));render()}};
+document.getElementById("q").oninput=render;
+document.getElementById("f").onsubmit=function(e){
+e.preventDefault();var d=new FormData(e.target),o={};d.forEach(function(v,k){o[k]=String(v).trim()});
+o.price=Number(o.price);
+if(live){
+if(!uid){note.textContent="Still connecting. Wait a moment and try again.";return}
+o.uid=uid;o.created=firebase.firestore.FieldValue.serverTimestamp();
+fdb.collection("products").add(o).then(function(){e.target.reset();note.textContent="Added. Everyone can see your product now."}).catch(function(){note.textContent="Could not add the product. Check your internet and try again."});
+}else{o.id="m"+Date.now();local.unshift(o);localStorage.setItem("tf_items",JSON.stringify(local));e.target.reset();render()}};
+if(live){
+note.textContent="Connecting…";
+firebase.initializeApp(FIREBASE_CONFIG);fdb=firebase.firestore();
+firebase.auth().signInAnonymously().then(function(r){uid=r.user.uid;note.textContent="Your products are visible to everyone. You can remove only your own.";render()}).catch(function(){note.textContent="Could not connect. Adding products is unavailable."});
+fdb.collection("products").orderBy("created","desc").limit(200).onSnapshot(function(s){
+items=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(){note.textContent="Could not load products."});
+}else{note.textContent="Test mode: products you add are saved on this device only. See README.md to share them with everyone."}
+render();
+</script>
+</body>
+</html>
